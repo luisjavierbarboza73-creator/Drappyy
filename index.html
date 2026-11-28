@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d28d9">
+  <title>Drappyy | Tecnología y novedades</title>
+  <meta name="description" content="Compra tecnología, accesorios para celular, audífonos y productos para el hogar en Drappyy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Drappyy inicio">
+        <span class="brand-mark">D</span>
+        <span>Drappyy</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#catalogo">Productos</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="cart-button" id="cartButton" type="button" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h2l2.4 12.1a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6.1M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/>
+        </svg>
+        <span>Carrito</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Lo nuevo está aquí</span>
+          <h1>Tecnología práctica para tu día a día</h1>
+          <p>Encuentra accesorios inteligentes, audífonos, novedades y soluciones para el hogar con envíos a toda Colombia.</p>
+          <a class="primary-button" href="#catalogo">Ver productos</a>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85"
+            alt="Productos de tecnología"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Catálogo</span>
+            <h2>Productos destacados</h2>
+          </div>
+          <div class="filter-list" id="filters" aria-label="Filtrar productos">
+            <button class="filter active" type="button" data-category="Todos">Todos</button>
+            <button class="filter" type="button" data-category="Tecnología">Tecnología</button>
+            <button class="filter" type="button" data-category="Accesorios">Accesorios</button>
+            <button class="filter" type="button" data-category="Hogar">Hogar</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="offers" id="ofertas">
+      <div class="container offer-banner">
+        <div>
+          <span class="eyebrow">Ofertas especiales</span>
+          <h2>Aprovecha los mejores descuentos</h2>
+        </div>
+        <p>Selecciona tus favoritos y realiza tu pedido por WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand footer-brand" href="#">
+          <span class="brand-mark">D</span>
+          <span>Drappyy</span>
+        </a>
+        <p>Tecnología, accesorios y novedades para Colombia.</p>
+      </div>
+      <a class="whatsapp-link" id="footerWhatsApp" href="#" target="_blank" rel="noopener">
+        Contactar por WhatsApp
+      </a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button class="close-button" id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="checkout-button" id="checkoutButton" type="button">
+        Realizar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
