@@ -99,48 +99,48 @@ function formatPrice(price) {
   return currency.format(price);
 }
 
+
 function renderProducts(category = "Todos") {
   const visibleProducts =
     category === "Todos"
       ? products
       : products.filter((product) => product.category === category);
 
-  productGrid.innerHTML = visibleProducts
-    .map(
-      (product) => `
-        <article class="product-card">
-          ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
-          <img
-            class="product-image"
-            src="${product.image}"
-            alt="${product.name}"
-            loading="lazy"
-          >
-          <div class="product-info">
-            <span class="product-category">${product.category}</span>
-            <h3 class="product-name">${product.name}</h3>
-            <div class="product-bottom">
-              <div>
-                <span class="product-price">${formatPrice(product.price)}</span>
-                ${
-                  product.originalPrice
-                    ? `<span class="original-price">${formatPrice(product.originalPrice)}</span>`
-                    : ""
-                }
-              </div>
-              <button
-                class="add-button"
-                type="button"
-                data-id="${product.id}"
-                aria-label="Agregar ${product.name} al carrito"
-              >+</button>
+  productGrid.innerHTML = visibleProducts.map((product) => {
+    return `
+      <article class="product-card">
+        ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+        <img
+          class="product-image"
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+        <div class="product-info">
+          <span class="product-category">${product.category}</span>
+          <h3 class="product-name">${product.name}</h3>
+          <div class="product-bottom">
+            <div>
+              <span class="product-price">${formatPrice(product.price)}</span>
+              ${
+                product.originalPrice
+                  ? `<span class="original-price">${formatPrice(product.originalPrice)}</span>`
+                  : ""
+              }
             </div>
+            <button
+              class="add-button"
+              type="button"
+              data-id="${product.id}"
+              aria-label="Agregar ${product.name} al carrito"
+            >+</button>
           </div>
-        </article>
-      `
-    )
-    .join("");
+        </div>
+      </article>
+    `;
+  }).join("");
 }
+
 
 function saveCart() {
   localStorage.setItem("drappyyCart", JSON.stringify(cart));
