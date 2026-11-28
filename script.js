@@ -1,7 +1,6 @@
 ```javascript
 // Reemplaza este valor por tu número de WhatsApp con código de país.
-// Ejemplo Colombia: 573001234567 (sin +, espacios ni guiones).
-const WHATSAPP_NUMBER = "573001234567";
+const WHATSAPP_NUMBER = "573105161296";
 
 const products = [
   {
