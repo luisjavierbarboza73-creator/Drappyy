@@ -1,5 +1,4 @@
-```javascript
-// Reemplaza este valor por tu número de WhatsApp con código de país.
+
 const WHATSAPP_NUMBER = "573105161296";
 
 const products = [
@@ -316,4 +315,4 @@ document.getElementById("footerWhatsApp").href =
 
 renderProducts();
 renderCart();
-```
+
