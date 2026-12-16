@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drappyy | Administración</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f3ff;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+    .container {
+      max-width: 650px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 3px 15px #0001;
+    }
+    h1 { color: #6d28d9; }
+    input, button, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border-radius: 7px;
+    }
+    input, select { border: 1px solid #ccc; }
+    button {
+      border: 0;
+      background: #6d28d9;
+      color: white;
+      font-weight: bold;
+    }
+    .order {
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .hidden { display: none; }
+    #message { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Drappyy</h1>
+    <h2>Panel de administración</h2>
+
+    <section id="login">
+      <h3>Iniciar sesión</h3>
+      <input id="email" type="email" placeholder="Correo electrónico">
+      <input id="password" type="password" placeholder="Contraseña">
+      <button id="loginBtn">Entrar</button>
+      <p id="message"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <h3>Pedidos recibidos</h3>
+      <button id="refreshBtn">Actualizar pedidos</button>
+      <div id="orders"></div>
+      <button id="logoutBtn">Cerrar sesión</button>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://losmnujkwdwoxdqvifna.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_tRQ0Xrt8B3dRZeKasoNgIA_eDm7-qTC";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const login = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+
+    async function checkAdmin() {
+      const { data: { user } } = await db.auth.getUser();
+
+      if (!user) {
+        login.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        return;
+      }
+
+      const { data, error } = await db
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        await db.auth.signOut();
+        message.textContent = "No tienes permisos de administrador.";
+        return;
+      }
+
+      login.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      loadOrders();
+    }
+
+    document.getElementById("loginBtn").onclick = async () => {
+      message.textContent = "Verificando...";
+      const { error } = await db.auth.signInWithPassword({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      await checkAdmin();
+    };
+
+    async function loadOrders() {
+      const container = document.getElementById("orders");
+      container.textContent = "Cargando pedidos...";
+
+      const { data, error } = await db
+        .from("orders")
+        .select("*, order_items(*)")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        container.textContent = "Error: " + error.message;
+        return;
+      }
+
+      container.replaceChildren();
+
+      data.forEach(order => {
+        const card = document.createElement("div");
+        card.className = "order";
+
+        const title = document.createElement("h3");
+        title.textContent = "Pedido #" + order.id.slice(0, 8);
+
+        const details = document.createElement("p");
+        details.textContent =
+          "Cliente: " + order.customer_name +
+          " | Teléfono: " + order.customer_phone +
+          " | Ciudad: " + order.customer_city +
+          " | Total: $" + order.total;
+
+        const status = document.createElement("select");
+
+        ["pendiente", "confirmado", "enviado", "entregado"].forEach(value => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = value;
+          status.appendChild(option);
+        });
+
+        status.value = order.status;
+
+        const save = document.createElement("button");
+        save.textContent = "Guardar estado";
+
+        save.onclick = async () => {
+          const { error } = await db
+            .from("orders")
+            .update({ status: status.value })
+            .eq("id", order.id);
+
+          alert(error ? error.message : "Estado actualizado");
+        };
+
+        card.append(title, details, status, save);
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("refreshBtn").onclick = loadOrders;
+
+    document.getElementById("logoutBtn").onclick = async () => {
+      await db.auth.signOut();
+      location.reload();
+    };
+
+    checkAdmin();
+  </script>
+</body>
+</html>
