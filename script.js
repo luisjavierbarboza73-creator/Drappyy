@@ -1,6 +1,9 @@
 
 const WHATSAPP_NUMBER = "573105161296";
+const SUPABASE_URL = "https://losmnujkwdwoxdqvifna.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tRQ0Xrt8B3dRZeKasoNgIA_eDm7-qTC";
 
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const products = [
   {
     id: 1,
