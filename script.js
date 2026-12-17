@@ -248,28 +248,13 @@ function closeCartDrawer() {
 function checkout() {
   if (cart.length === 0) return;
 
-  const lines = ["Hola, quiero realizar el siguiente pedido en Drappyy:"];
-  let total = 0;
+  const form = document.getElementById("checkoutForm");
+  form.style.display = "block";
 
-  cart.forEach((item) => {
-    const product = products.find((productItem) => productItem.id === item.id);
+  document.getElementById("checkoutButton").textContent =
+    "Completa tus datos para continuar";
 
-    if (product) {
-      const subtotal = product.price * item.quantity;
-      total += subtotal;
-      lines.push(
-        `• ${item.quantity} × ${product.name} — ${formatPrice(subtotal)}`
-      );
-    }
-  });
-
-  lines.push("");
-  lines.push(`Total: ${formatPrice(total)}`);
-  lines.push("");
-  lines.push("Mi dirección de entrega es:");
-
-  const message = encodeURIComponent(lines.join("\n"));
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 async function confirmOrder() {
   const name = document.getElementById("customerName").value.trim();
