@@ -360,6 +360,9 @@ closeCart.addEventListener("click", closeCartDrawer);
 overlay.addEventListener("click", closeCartDrawer);
 checkoutButton.addEventListener("click", checkout);
 
+document.getElementById("confirmOrderButton")
+  .addEventListener("click", confirmOrder);
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeCartDrawer();
 });
