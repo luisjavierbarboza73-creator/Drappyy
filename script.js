@@ -271,7 +271,58 @@ function checkout() {
   const message = encodeURIComponent(lines.join("\n"));
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
 }
+async function confirmOrder() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const city = document.getElementById("customerCity").value.trim();
+  const notes = document.getElementById("customerNotes").value.trim();
 
+  const message = document.getElementById("checkoutMessage");
+  const button = document.getElementById("confirmOrderButton");
+
+  if (!name || !phone || !address || !city) {
+    message.textContent = "Completa todos los datos obligatorios.";
+    return;
+  }
+
+  if (cart.length === 0) {
+    message.textContent = "Tu carrito está vacío.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Guardando pedido...";
+  message.textContent = "";
+
+  const items = cart.map(item => ({
+    product_id: String(item.id),
+    quantity: item.quantity
+  }));
+
+  const { data, error } = await db.rpc("create_drappyy_order", {
+    p_name: name,
+    p_phone: phone,
+    p_address: address,
+    p_city: city,
+    p_notes: notes,
+    p_items: items
+  });
+
+  if (error) {
+    message.textContent = "No se pudo guardar el pedido: " + error.message;
+    button.disabled = false;
+    button.textContent = "Confirmar pedido";
+    return;
+  }
+
+  cart = [];
+  saveCart();
+  renderCart();
+
+  message.textContent = "¡Pedido registrado correctamente!";
+  alert("¡Tu pedido fue registrado! Número: " + data);
+}
 document.getElementById("filters").addEventListener("click", (event) => {
   if (!event.target.matches(".filter")) return;
 
