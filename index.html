@@ -106,6 +106,25 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer">
+      <div id="checkoutForm" style="display:none; margin-top:20px;">
+  <h3>Datos de entrega</h3>
+
+  <input id="customerName" type="text" placeholder="Nombre completo" required>
+
+  <input id="customerPhone" type="tel" placeholder="Número de teléfono" required>
+
+  <input id="customerAddress" type="text" placeholder="Dirección de entrega" required>
+
+  <input id="customerCity" type="text" placeholder="Ciudad" required>
+
+  <textarea id="customerNotes" placeholder="Notas adicionales (opcional)"></textarea>
+
+  <button id="confirmOrderButton" type="button">
+    Confirmar pedido
+  </button>
+
+  <p id="checkoutMessage"></p>
+</div>
       <div class="cart-total">
         <span>Total</span>
         <strong id="cartTotal">$0</strong>
